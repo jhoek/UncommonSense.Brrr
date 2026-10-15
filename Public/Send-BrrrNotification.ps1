@@ -1,0 +1,6 @@
+function Send-BrrrNotification
+{
+    param
+    (
+    )
+}
