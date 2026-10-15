@@ -1,5 +1,7 @@
 function Send-BrrrNotification
 {
+    [CmdletBinding()]
+    [Alias('brrr')]
     param
     (
         [ValidateNotNullOrEmpty()]
@@ -52,8 +54,8 @@ function Send-BrrrNotification
     if ($Message) { $Body.Add('message', $Message) }
     if ($ThreadId) { $Body.Add('thread_id', $ThreadId) }
     if ($Sound) { $Body.Add('sound', $Sound) }
-    if ($Volume.HasValue) { $Body.Add('volume', $Volume.Value) }
-    if ($ExpirationDate.HasValue) { $Body.Add('expiration_date', $ExpirationDate.ToString('O')) }
+    if ($Volume) { $Body.Add('volume', $Volume) }
+    if ($ExpirationDate) { $Body.Add('expiration_date', $ExpirationDate.ToString('O')) }
     if ($OpenUrl) { $Body.Add('open_url', $OpenUrl) }
     if ($ImageUrl) { $Body.Add('image_url', $ImageUrl) }
     if ($IconUrl) { $Body.Add('icon_url', $IconUrl) }
@@ -61,7 +63,8 @@ function Send-BrrrNotification
     if ($InterruptionLevel) { $Body.Add('interruption_level', $InterruptionLevel) }
 
     Invoke-WebRequest `
+        -Uri $Url `
         -Method Post `
         -ContentType 'application/json' `
-        -Body ($Body | ConvertTo-Json)
+        -Body ($Body | ConvertTo-Json) | Out-Null
 }
